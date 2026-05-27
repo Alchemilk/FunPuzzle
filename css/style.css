@@ -1,0 +1,385 @@
+:root {
+    --text-primary: #1e1e1e;
+    --text-secondary: #5e5e5e;
+    --nav-height: 64px;
+    --max-width: 1400px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    background-color: #fff9e6;
+    padding-top: var(--nav-height);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.75) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(231, 231, 231, 0.6);
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.puzzle-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.title {
+    font-family: 'Microsoft YaHei', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.main-content {
+    max-width: var(--max-width);
+    margin: 24px auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 24px;
+    min-height: calc(100vh - var(--nav-height) - 48px);
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.left-container {
+    flex: 3;
+}
+
+.right-container {
+    flex: 0.8;
+}
+
+.glass-panel {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.7) 0%,
+        rgba(255, 255, 255, 0.5) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid rgba(231, 231, 231, 0.6);
+}
+
+.panel-header h2 {
+    font-family: 'Microsoft YaHei', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.panel-body {
+    padding: 20px 24px;
+    flex: 1;
+}
+
+.instructions-area {
+    flex: 0 0 auto;
+    height: 246px;
+    display: flex;
+    flex-direction: column;
+}
+
+.instructions-body {
+    padding: 20px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.instructions-list {
+    list-style-position: inside;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.instructions-list li {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.instructions-list li:last-child {
+    margin-bottom: 0;
+}
+
+.instructions-list .highlight {
+    color: #00c853;
+    font-weight: 600;
+}
+
+.instructions-note {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.puzzle-area {
+    flex: 1;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.puzzle-area .panel-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-area {
+    flex: 0 1 auto;
+}
+
+.image-upload-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+}
+
+.upload-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 150px;
+    border: 2px dashed rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 16px;
+}
+
+.upload-btn:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.upload-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.upload-hint {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.image-preview {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.source-puzzle-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 200px;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-preview:hover .image-overlay {
+    opacity: 1;
+}
+
+.reupload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    border: none;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+.reupload-btn:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+.puzzle-pieces-area {
+    flex: 1;
+}
+
+.puzzle-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.target-puzzle-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 600px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --nav-height: 56px;
+    }
+
+    .header-container {
+        padding: 0 16px;
+    }
+
+    .title {
+        font-size: 1rem;
+    }
+
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin: 16px auto;
+        gap: 16px;
+    }
+
+    .container {
+        display: contents;
+    }
+
+    .instructions-area {
+        order: 1;
+        height: auto;
+    }
+
+    .instructions-list li {
+        font-size: 0.9375rem;
+    }
+
+    .image-area {
+        order: 2;
+    }
+
+    .puzzle-pieces-area {
+        order: 3;
+    }
+
+    .puzzle-area {
+        order: 4;
+        min-height: 350px;
+    }
+
+    .glass-panel {
+        border-radius: 16px;
+    }
+
+    .panel-header {
+        padding: 16px 20px 12px;
+    }
+
+    .panel-body {
+        padding: 16px 20px;
+    }
+
+    .instructions-body {
+        padding: 16px 20px;
+    }
+
+    .target-puzzle-canvas {
+        max-height: 400px;
+    }
+}

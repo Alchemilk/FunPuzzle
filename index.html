@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味拼图</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="title-wrapper">
+                <svg class="puzzle-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="10" height="10" rx="2" fill="#ff6b9d"/>
+                    <rect x="13" y="1" width="10" height="10" rx="2" fill="#ffa751"/>
+                    <rect x="1" y="13" width="10" height="10" rx="2" fill="#4b93ff"/>
+                    <rect x="13" y="13" width="10" height="10" rx="2" fill="#2ed573"/>
+                </svg>
+                <h1 class="title">趣味拼图</h1>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        <div class="container left-container">
+            <div class="glass-panel instructions-area">
+                <div class="panel-header">
+                    <h2>使用说明</h2>
+                </div>
+                <div class="panel-body instructions-body">
+                    <ol class="instructions-list">
+                        <li>在"我的图片"区域上传一张图片，等待拼图块生成。</li>
+                        <li>拖拽拼图块到拼图区域，完成拼图。</li>
+                        <li>当拼图块靠近正确位置时，目标区域会<span class="highlight">发绿光</span>提示。松开鼠标，拼图块会自动吸附到正确位置。完成所有拼图块即可还原完整图片，加油！</li>
+                    </ol>
+                    <p class="instructions-note">注：建议通过电脑端网页访问，体验更佳。</p>
+                </div>
+            </div>
+            <div class="glass-panel puzzle-area">
+                <div class="panel-header">
+                    <h2>拼图区域</h2>
+                </div>
+                <div class="panel-body">
+                    <canvas id="targetPuzzleCanvas" class="target-puzzle-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="container right-container">
+            <div class="glass-panel image-area">
+                <div class="panel-header">
+                    <h2>我的图片</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="image-upload-wrapper" id="imageUploadWrapper">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                            <label for="imageInput" class="upload-btn">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 16V4M12 4L8 8M12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20 16V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="upload-text">选择图片</span>
+                                <span class="upload-hint">支持 JPG、PNG、GIF 格式</span>
+                            </label>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <canvas id="sourcePuzzleCanvas" class="source-puzzle-canvas"></canvas>
+                            <div class="image-overlay">
+                                <label for="imageInput" class="reupload-btn">重新上传</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-panel puzzle-pieces-area">
+                <div class="panel-header">
+                    <h2>我的拼图</h2>
+                </div>
+                <div class="panel-body">
+                    <canvas id="puzzleCanvas" class="puzzle-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
